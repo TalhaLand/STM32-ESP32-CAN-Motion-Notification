@@ -56,7 +56,7 @@ CAN hattının iki ucunda 120 Ω sonlandırma direnci olmalı. MCP2515 modüller
 
 ## Çalıştırma
 
-**STM32:** HAL dosyaları (`Drivers/`) repoda yok. Projeyi STM32CubeIDE'ye alın, `.ioc` dosyasını açıp **Generate Code** deyin ve derleyin.
+**STM32:** HAL ve STM32CubeIDE proje dosyaları repoda yok. Her kart için `.ioc` dosyasını STM32CubeMX ile açıp **Generate Code** deyin. Sonra `MCP2515.c` dosyasını `Core/Src`, `MCP2515.h` dosyasını `Core/Inc` klasörüne kopyalayın ve klasörü STM32CubeIDE'ye alın.
 
 **ESP32:** Klasik Bluetooth destekleyen orijinal ESP32 gerekir (S3 ve C3 olmaz). `esp32_web_server.ino` içinde `wifiAdi`, `wifiSifre` ve `hc05Adres` değerlerini doldurun. Açılışta seri monitör (115200) sayfanın adresini yazar.
 
@@ -72,6 +72,6 @@ CAN hattının iki ucunda 120 Ω sonlandırma direnci olmalı. MCP2515 modüller
 
 A three-board motion notification system. Board 1 (STM32F401RE) reads an APDS-9930 sensor by interrupt and reports over CAN through an MCP2515. Board 2 shows the state on an SSD1306 OLED and forwards it to an HC-05. An ESP32 receives it over Bluetooth and serves a live web page on the local WiFi network.
 
-**Build:** `Drivers/` is not included; open each `.ioc` in STM32CubeIDE and run **Generate Code**. For the ESP32 (original chip, Classic Bluetooth required), fill in the WiFi credentials and HC-05 address in the sketch.
+**Build:** HAL and STM32CubeIDE project files are not included. For each board, open its `.ioc` in STM32CubeMX and run **Generate Code**, copy `MCP2515.c` to `Core/Src` and `MCP2515.h` to `Core/Inc`, then import the folder into STM32CubeIDE. For the ESP32 (original chip, Classic Bluetooth required), fill in the WiFi credentials and HC-05 address in the sketch.
 
 **Status:** the full chain works; development continues. Known gaps are a blocking Bluetooth reconnect on the ESP32, a possible lost receive flag during CAN transmit, and no ID-specific hardware filter.
